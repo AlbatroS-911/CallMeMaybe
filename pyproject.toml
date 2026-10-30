@@ -1,0 +1,12 @@
+[project]
+name = "callmemaybe"
+version = "0.1.0"
+description = "Translate natural language prompts into function calls"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.3",
+    "pydantic>=2.13.5",
+    "torch>=2.14.1",
+    "transformers>=5.20.2",
+]
