@@ -29,3 +29,11 @@ lint-strict:
 
 clean:
 	rm -rf llm_sdk/__pycache__ src/__pycache__ .mypy_cache src/models/__pycache__
+
+fclean: clean
+	rm -rf $(UV_PROJECT_ENVIRONMENT)
+
+re: install fclean
+
+
+.PHONY: install run debug lint lint-strict fclean re build
