@@ -10,3 +10,11 @@ dependencies = [
     "torch>=2.14.1",
     "transformers>=5.20.2",
 ]
+[[tool.mypy.overrides]]
+module = "llm_sdk.*"
+ignore_errors = true
+
+[dependency-groups]
+dev = [
+    "flake8-docstrings>=1.7.0",
+]

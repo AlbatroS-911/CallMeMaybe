@@ -1,0 +1,4 @@
+[flake8]
+docstring-convention = google
+extend-ignore = D100,D104
+extend-exclude = .venv,llm_sdk

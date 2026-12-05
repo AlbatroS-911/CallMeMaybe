@@ -1,8 +1,17 @@
 [
     {
-        "prompt": "What is hello?"
-    },
-    {
-        "prompt": "Talk to Shrek"
-    }
+    "prompt": "2 and 3 what"
+  },
+  {
+    "prompt": "Make root of 75"
+  },
+  {
+    "prompt": "Greet shrek"
+  },
+  {
+    "prompt": "Greet john"
+  },
+  {
+    "prompt": "Reverse the string 'hello'"
+  }
 ]
