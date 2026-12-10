@@ -119,6 +119,7 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
+        print()
         print("Function call generation interrupted", file=sys.stderr)
         sys.exit(130)
     except Exception as e:

@@ -168,9 +168,9 @@ The function to call is always chosen by the LLM, never by keywords or rules.
 - **Never-ending generation.** The loop kept generating after the JSON was finished. Solved by stopping as soon as the output is complete (the end is deterministic with segment-based decoding).
 - **Special token characters.** Tokens such as `Ġ` and `Ċ` do not match real text. Solved by converting token strings back to real text.
 - **Nonsense prompts still give a valid call.** A meaningless string is a valid `string` argument, so the program still returns a function call. This is a known limit of the chosen scope.
+
 ## Testing strategy
  
-Tests are kept in a `tests/` folder (not graded).
  
 - **Input files:** missing file, empty file, invalid JSON, empty list, wrong structure (object instead of list), item without `prompt`.
 - **Output:** output path with no folder, in a missing folder, or not writable.

@@ -10,7 +10,8 @@ import heapq
 import json
 import re
 import sys
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -123,11 +124,11 @@ def build_system_prompt(functions: list[FunctionDefinition]) -> str:
         The system prompt as a single string.
     """
     lines = [
-        "You translate a user request into exactly one function call.",
-        "Choose the function according to what the request asks for. "
-        "Copy the argument values from the request exactly as written, "
-        "without the quotes that surround them. Write string values as "
-        "plain text: do not escape backslashes.",
+        "STRICT SYSTEM RULE: Use only a matching function from the list \
+            below.",
+        "if NO functions matches the user's intent (even if types match), \
+            set name: \"none\".",
+        "Never use an urelated function for a different task.",
         "",
         "Available functions:",
     ]
@@ -137,9 +138,9 @@ def build_system_prompt(functions: list[FunctionDefinition]) -> str:
             for name, info in fn.parameters.items()
         )
         lines.append(f"- {fn.name}({params}): {fn.description}")
-    lines.append("")
-    lines.append("Answer with one JSON object and nothing else:")
-    lines.append('{"name": "<function>", "parameters": {<name>: <value>}}')
+    lines.append("\n")
+    lines.append('Output ONLY valid JSON: {"name": "<fn>", "args": {<args>}}')
+
     return "\n".join(lines)
 
 
@@ -428,8 +429,7 @@ class ConstrainedDecoder:
                 break
             ctx.append(token)
             text += self.texts[token]
-        if text.endswith("."):
-            text = text[:-1]
+        text = text.removesuffix(".")
         if not complete.match(text):
             raise RuntimeError(f"Could not read a valid {kind} value.")
         return text

@@ -13,7 +13,7 @@ install:
 	uv sync
 
 run:
-	uv run python -m src
+	uv run python -m src $(ARG)
 
 debug:
 	uv run python -m pdb -m src
@@ -25,7 +25,7 @@ lint:
 	--check-untyped-defs 
 
 clean:
-	rm -rf llm_sdk/__pycache__ src/__pycache__ .mypy_cache src/models/__pycache__
+	rm -rf llm_sdk/__pycache__ src/__pycache__ .mypy_cache src/models/__pycache__ uv.lock
 
 fclean: clean
 	rm -rf $(UV_PROJECT_ENVIRONMENT)
